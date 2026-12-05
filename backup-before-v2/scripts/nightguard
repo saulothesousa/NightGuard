@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+JAVA_BIN=${NIGHTGUARD_JAVA:-java}
+CONFIG=${NIGHTGUARD_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/nightguard}
+case "${1:---ui}" in
+ --ui|--background|--smoke)
+  exec "$JAVA_BIN" -Dnightguard.units="${NIGHTGUARD_UNITS:-$HOME/.config/systemd/user}" -Dnightguard.config="$CONFIG" ${NIGHTGUARD_JAVA_OPTS:-} --module-path "$ROOT/lib" --add-modules javafx.controls --enable-native-access=javafx.graphics -cp "$ROOT/nightguard.jar" nightguard.Main "$@" ;;
+ *) exec "$JAVA_BIN" -Dnightguard.units="${NIGHTGUARD_UNITS:-$HOME/.config/systemd/user}" -Dnightguard.config="$CONFIG" -cp "$ROOT/nightguard.jar" nightguard.Main "$@" ;;
+esac

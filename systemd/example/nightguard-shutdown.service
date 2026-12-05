@@ -1,0 +1,8 @@
+[Unit]
+Description=NightGuard
+[Service]
+Type=oneshot
+Environment="NIGHTGUARD_CONFIG=/home/USUARIO/.config/nightguard"
+ExecStart="/home/USUARIO/.local/share/nightguard/bin/nightguard" --scheduled
+TimeoutStartSec=30
+UMask=0077

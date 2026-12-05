@@ -1,0 +1,8 @@
+[Unit]
+Description=NightGuard recovery and boot guard
+[Timer]
+OnStartupSec=3s
+OnUnitInactiveSec=5s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

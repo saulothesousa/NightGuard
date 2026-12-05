@@ -1,0 +1,13 @@
+[Unit]
+Description=NightGuard graphical notifications
+After=graphical-session.target
+PartOf=graphical-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+[Service]
+Type=simple
+Environment="NIGHTGUARD_CONFIG=/home/USUARIO/.config/nightguard"
+ExecStart="/home/USUARIO/.local/share/nightguard/bin/nightguard" --background
+Restart=on-failure
+RestartSec=5s
+UMask=0077
